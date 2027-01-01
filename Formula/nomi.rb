@@ -1,36 +1,39 @@
 # Rendered by scripts/homebrew-formula.sh in github.com/nomi-language/nomi
-# from packaging/homebrew/nomi.rb and the checksums of release v0.0.14.
+# from packaging/homebrew/nomi.rb and the checksums of release v0.0.15.
 # Do not edit: render it again for the next release.
 class Nomi < Formula
   desc "Statically typed, immutable, functional-first programming language"
   homepage "https://nomi-lang.org"
-  version "0.0.14"
+  version "0.0.15"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_darwin_arm64.tar.gz"
-      sha256 "2a0d90a13c8a84570aba325b8933f42045f996f32fe04b220d994750e0a30470"
+      sha256 "fe3883491d7bc6b7f7ade78cdc2fea88ce6c620772ab1f84022036e661c5411b"
     end
     on_intel do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_darwin_amd64.tar.gz"
-      sha256 "73e0df379ceabe6eaa53e95b056245315222886abdcb620b8c61f625bf5fbbf5"
+      sha256 "839e59bf8df8f9254ef6cc367939d8a82b00a27928f57b316a0beee2151040fb"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_linux_arm64.tar.gz"
-      sha256 "ef0ea56e6e24e32c45da48cd1a4a0d49cd32ac95340ddd95fbbfa61b18624a29"
+      sha256 "fa36cb2200e25c9fb65e86edb27e4fc8b8cc198feb2f2c98232ef318dbf598aa"
     end
     on_intel do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_linux_amd64.tar.gz"
-      sha256 "c7a1e0e40c89925bc1da6f7e26445e98fbb36d623c779a827bf7395c84a750bc"
+      sha256 "b9dfd9139b79775bf5315a235f3e44ca6396991a1f699c086b8d793f71041af1"
     end
   end
 
+  # The archive holds nomi and the engines that nomi looks for beside itself.
+  # Only nomi is linked to where PATH finds it.
   def install
-    bin.install "nomi"
+    libexec.install Dir["*"]
+    bin.install_symlink libexec/"nomi"
   end
 
   test do
@@ -43,5 +46,7 @@ class Nomi < Formula
       end
     NOMI
     assert_equal "Hello, Nomi!\n", shell_output("#{bin}/nomi run #{testpath}/hello.nomi")
+    system bin/"nomi", "build", testpath/"hello.nomi", "-o", testpath/"hello"
+    assert_equal "Hello, Nomi!\n", shell_output(testpath/"hello")
   end
 end
