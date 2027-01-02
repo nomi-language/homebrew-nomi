@@ -1,31 +1,31 @@
 # Rendered by scripts/homebrew-formula.sh in github.com/nomi-language/nomi
-# from packaging/homebrew/nomi.rb and the checksums of release v0.0.18.
+# from packaging/homebrew/nomi.rb and the checksums of release v0.0.19.
 # Do not edit: render it again for the next release.
 class Nomi < Formula
   desc "Statically typed, immutable, functional-first programming language"
   homepage "https://nomi-lang.org"
-  version "0.0.18"
+  version "0.0.19"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_darwin_arm64.tar.gz"
-      sha256 "1af8e63542be6d5bb772f8d25799f03b63f915ed9a45d77a471a6d217040e63b"
+      sha256 "c59a8c09da002fc285ddc257f166d0cb1483d6b91ba306c21734a601a1b22b90"
     end
     on_intel do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_darwin_amd64.tar.gz"
-      sha256 "810a752fadb261f68f134dbc1af56262800d8f8d938bc7af98d497bb0466082e"
+      sha256 "17e404a697e9e96e72a17c51e673aaee8fb942a0d53eb6559c7fcd430dfbb323"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_linux_arm64.tar.gz"
-      sha256 "42e8a11ddc652ab7dd751a1c8cb732a92021fa121797ca369188ab4a0fc8c47a"
+      sha256 "8bf6d7240ba9f07902669432061677cb352cefb07f73709bb5346f241a7f6319"
     end
     on_intel do
       url "https://github.com/nomi-language/nomi/releases/download/v#{version}/nomi_v#{version}_linux_amd64.tar.gz"
-      sha256 "52431d94da65dab918a45239145c0af5bfe1d5947a81ca844ca459d75e28400d"
+      sha256 "9576e781c5a2b0dc3b5d21f55a6a0cfbf66d902ca3bd5f5bc7ffbc36e86362e0"
     end
   end
 
